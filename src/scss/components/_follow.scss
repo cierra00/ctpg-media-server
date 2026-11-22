@@ -1,0 +1,108 @@
+// =========================================================
+// 6.23 Follow row (release R14, Nov 22, 2026; Cierra: "Add a 'Follow us' row with icons to the footer and to the
+// About page"). One chip per social profile: icon and name, 44px tall, never split across lines. Two looks:
+// --dark (footer, on night) and --light (pages). Markup: ctpg-theme inc/Content/Social.php row().
+// =========================================================
+
+.ctpg-follow__list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ctpg-follow__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--ctpg-space-2);
+  min-height: 44px;
+  padding: 0 var(--ctpg-space-4) 0 14px;
+  box-sizing: border-box;
+  border: 1px solid;
+  border-radius: var(--ctpg-radius-pill);
+  font-family: var(--ctpg-font-sans);
+  font-size: var(--ctpg-body-s-size);
+  font-weight: var(--ctpg-weight-semibold);
+  line-height: 1.2;
+  white-space: nowrap;
+  text-decoration: none;
+  transition: background var(--ctpg-motion-fast), color var(--ctpg-motion-fast), border-color var(--ctpg-motion-fast);
+
+  &:hover { text-decoration: none; }
+}
+
+.ctpg-follow__icon {
+  flex: none;
+  width: 18px;
+  height: 18px;
+}
+
+.ctpg-follow .screen-reader-text {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+// Footer: a row of its own above the bottom bar, label then chips.
+.ctpg-follow--dark {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--ctpg-space-3) var(--ctpg-space-6);
+  padding: 22px 0;
+  border-top: 1px solid rgba(255, 255, 255, .1);
+
+  .ctpg-follow__title {
+    margin: 0;
+    color: var(--ctpg-white);
+    font-family: var(--ctpg-font-label);
+    font-weight: var(--ctpg-weight-label-heavy);
+    font-size: var(--ctpg-label-size);
+    line-height: var(--ctpg-label-lh);
+    letter-spacing: .1em;
+    text-transform: uppercase;
+  }
+
+  .ctpg-follow__link {
+    border-color: rgba(255, 255, 255, .18);
+    color: var(--ctpg-white);
+
+    &:hover {
+      background: var(--ctpg-coral);
+      border-color: var(--ctpg-coral);
+      color: var(--ctpg-deep);
+      text-decoration: none;
+    }
+  }
+}
+
+// Pages (About): the page's own h2, then the chips.
+.ctpg-follow--light {
+  margin: var(--ctpg-space-7) 0;
+
+  .ctpg-follow__title { margin: 0 0 var(--ctpg-space-4); }
+
+  .ctpg-follow__link {
+    background: var(--ctpg-white);
+    border-color: var(--ctpg-line);
+    color: var(--ctpg-deep);
+
+    &:hover {
+      background: var(--ctpg-deep);
+      border-color: var(--ctpg-deep);
+      color: var(--ctpg-white);
+    }
+  }
+}
+
+@media (max-width: 680px) {
+  .ctpg-follow--dark {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
