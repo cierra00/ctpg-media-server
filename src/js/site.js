@@ -560,8 +560,10 @@
     cruise: ["Caribbean", "Bahamas", "Alaska", "Mexican Riviera", "Mediterranean", "Port Canaveral (Orlando)", "Royal Caribbean International"],
     unsure: ["Caribbean", "Walt Disney World", "Universal Orlando", "Disneyland", "Bahamas", "Alaska", "Port Canaveral (Orlando)"]
   };
+  // type "" is the "Not sure yet" tab, the one that is open first (release R22: it said "unsure", so the place
+  // people picked there was never sent).
   var s = {
-    type: "unsure", pick: null, months: [], tab: "months", from: "", to: "", adults: 2, kids: [],
+    type: "", pick: null, months: [], tab: "months", from: "", to: "", adults: 2, kids: [],
     nr: "", parks: [], comboPark: "wdw", days: 0, first: "parks", cnights: "6-9", port: ""
   };
   var open = null, opener = null;
@@ -841,7 +843,7 @@
     $("[data-tp-where-heading]").textContent = text ? "Matches" : "Popular";
     var none = $("[data-tp-where-none]");
     none.hidden = !!shown.length || !text;
-    if (!shown.length && text) none.textContent = "No exact match. I'll search trip ideas for “" + q.value.trim() + "”.";
+    if (!shown.length && text) none.textContent = "No exact match. I'll search for “" + q.value.trim() + "”.";
     list.innerHTML = "";
     active = -1;
     shown.forEach(function (w, i) {
