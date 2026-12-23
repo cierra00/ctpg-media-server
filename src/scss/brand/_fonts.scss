@@ -2,6 +2,8 @@
 // CTPG fonts (10-design-system.md 4.1), self-hosted on the media server.
 // One variable woff2 per family. The weight descriptors limit each file
 // to the weights the spec allows, so the browser never draws anything else.
+// Since 3.1.29 the files hold only those weights (Montserrat 700 to 800, Playfair 700, Inter 400 to 600): a third
+// smaller, and a browser that can't draw a variable font shows labels bold instead of hair-thin.
 // No italics are loaded (none are used).
 // Files: public/fonts -> v/<version>/fonts. Full addresses (brand/_release.scss)
 // so the fonts also load in the WordPress editor, which copies these styles inline.
