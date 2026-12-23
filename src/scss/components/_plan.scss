@@ -369,6 +369,39 @@
 // "Hotel the night before" under the departure port (theme 0.13.0, plans/23 section 4P).
 .trip-table .trip-table-hotel { display: inline-block; margin-top: 4px; font-size: 14px; }
 
+// On a phone each sailing is a card (3.1.27, release R36): as a table the booking buttons were off the screen,
+// and every trip has to show both choices, "Check prices" and "Have someone book it for you".
+@media (max-width: 700px) {
+  .trip-table, .trip-table tbody { display: block; }
+  .trip-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+
+  .trip-table tr {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 10px 16px;
+    padding: 18px 16px;
+    border-bottom: 1px solid var(--ctpg-line);
+  }
+
+  .trip-table td { display: block; padding: 0; border: 0; }
+  .trip-table td:first-child { grid-column: 1 / -1; }
+  .trip-table td:first-child strong { font-size: 17px; }
+  .trip-table td:nth-child(2) { font-weight: 600; white-space: nowrap; }
+  .trip-table td:nth-child(3) { text-align: right; }
+
+  .trip-table td:last-child {
+    display: grid;
+    grid-column: 1 / -1;
+    gap: 6px;
+    text-align: center;
+    white-space: normal;
+
+    br { display: none; }
+    .trip-table-book { justify-content: center; min-height: 44px; }
+    .trip-table-hotel { margin: 0; padding: 10px 0; }
+  }
+}
+
 .trip-addons { margin-top: 14px; }
 
 .trip-guides {
