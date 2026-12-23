@@ -418,7 +418,7 @@
         more(function () {
           var first = pool()[from];
           if (first) { var link = first.matches("a") ? first : first.querySelector("a"); if (link) link.focus({ preventScroll: true }); }
-        });
+        }, true);
       });
       if ("IntersectionObserver" in window) {
         io = new IntersectionObserver(function (entries) {
@@ -453,8 +453,10 @@
       });
     }
 
+    var queued = ""; // a jump link tapped while a batch was still coming in: it runs as soon as the batch is here
     function fetchMore(to, done) {
-      if (loading || !remoteLeft()) { if (done && !loading) done(); return; }
+      if (loading) { if (to) queued = to; return; }
+      if (!remoteLeft()) { if (done) done(); return; }
       loading = true; failed = false; paint(); skeletons(true);
       var url = src + (src.indexOf("?") < 0 ? "?" : "&") + "offset=" + next + (to ? "&to=" + encodeURIComponent(to) : "");
       fetch(url, { headers: { Accept: "application/json" } })
@@ -477,13 +479,15 @@
           loading = false;
           collect(); photos(box); paint(); poke();
           if (done) done();
+          if (queued) { var q = queued; queued = ""; openTo(q, true); }
         })
-        .catch(function () { skeletons(false); loading = false; failed = true; paint(); });
+        .catch(function () { skeletons(false); loading = false; failed = true; queued = ""; paint(); });
     }
 
-    function more(done) {
+    // Nearing the end adds 5 rows; a tap on the button shows as many again as are open, so long lists end after a few taps.
+    function more(done, tap) {
       failed = false;
-      shown += size;
+      shown += tap && !src ? Math.max(size, shown) : size;
       if (shown > pool().length && remoteLeft()) { paint(); fetchMore("", done); return; }
       paint();
       if (done) done();
@@ -528,6 +532,7 @@
         history.pushState(null, "", "#" + id);
         openTo(id, true);
       } else {
+        if (loading && box.contains(a)) queued = id;
         openTo(id, false);
       }
     });

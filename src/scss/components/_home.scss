@@ -1368,10 +1368,13 @@ $mock-button: 13px;  // the mock's 9 and 10px button text (4.3)
 .ctpg-home .widget-panel { min-width: 0; }
 .ctpg-home .widget-panel .widget-action,
 .ctpg-home .widget-panel .widget-link { margin-top: auto; }
-.ctpg-home .food-grid > .ctpg-tile { height: auto; min-height: 0; }
-.ctpg-home .food-tile--large { grid-row: 1 / 3; }
-.ctpg-home .food-tile--wide { grid-column: 2 / 4; }
-.ctpg-home .food-tile--large .ctpg-tile__name { font-size: 34px; }
+// Computers only: on small screens these took away the tiles' height, so the food section was empty (Dec 23, 3.1.28).
+@media (min-width: $ctpg-bp-tablet + 1px) {
+  .ctpg-home .food-grid > .ctpg-tile { height: auto; min-height: 0; }
+  .ctpg-home .food-tile--large { grid-row: 1 / 3; }
+  .ctpg-home .food-tile--wide { grid-column: 2 / 4; }
+  .ctpg-home .food-tile--large .ctpg-tile__name { font-size: 34px; }
+}
 .ctpg-home .tech-lead .ctpg-story__title { font-size: 34px; min-height: 0; }
 .ctpg-home .vacation-pick {
   flex: 0 0 calc((100% - 48px) / 3);
