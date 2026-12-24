@@ -45,6 +45,24 @@
   src: url("#{$ctpg-asset-base}/fonts/montserrat-normal.woff2") format("woff2");
 }
 
+// The same for the small capital labels: Arial Bold (Windows, Mac, iPhone) is 6% narrower than Montserrat, Android's
+// Roboto Bold 15%. The label over the homepage headline went from one line to two when the font arrived.
+@font-face {
+  font-family: "Montserrat Arial";
+  font-style: normal;
+  font-weight: 700 800;
+  src: local("Arial Bold"), local("Arial-BoldMT");
+  size-adjust: 106%;
+}
+
+@font-face {
+  font-family: "Montserrat Roboto";
+  font-style: normal;
+  font-weight: 700 800;
+  src: local("Roboto Bold"), local("Roboto-Bold");
+  size-adjust: 115%;
+}
+
 @font-face {
   font-family: "Inter";
   font-style: normal;

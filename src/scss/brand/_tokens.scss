@@ -93,7 +93,7 @@ $ctpg-trip-tints: (rgba(255, 94, 94, .06), rgba(255, 217, 61, .11), rgba(78, 205
 // 4.1 Families and weights
 // ---------------------------------------------------------
 $ctpg-font-serif: "Playfair Display", "Playfair Georgia", "Playfair Noto", Georgia, "Times New Roman", serif;
-$ctpg-font-label: "Montserrat", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
+$ctpg-font-label: "Montserrat", "Montserrat Arial", "Montserrat Roboto", system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
 $ctpg-font-sans:  "Inter", system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
 
 $ctpg-weight-serif: 700;            // every Playfair use, written explicitly
