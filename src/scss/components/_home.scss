@@ -1128,7 +1128,8 @@ $mock-button: 13px;  // the mock's 9 and 10px button text (4.3)
       grid-template-columns: repeat(3, minmax(0, 1fr)) 44px;
       gap: 6px;
 
-      button { min-width: 0; justify-content: center; gap: 4px; padding: 8px 4px; line-height: 1.2; letter-spacing: 0; text-align: center; }
+      // The number sits above the words (3.1.31): beside them, "Theme park adventures" ran past its button on phones.
+      button { min-width: 0; flex-direction: column; justify-content: center; gap: 2px; padding: 8px 2px; line-height: 1.2; letter-spacing: 0; text-align: center; }
       .hero-pause { width: 44px; height: 44px; margin: 0; align-self: center; }
     }
 
@@ -1201,7 +1202,7 @@ $mock-button: 13px;  // the mock's 9 and 10px button text (4.3)
 @media (max-width: $ctpg-bp-small) {
   .ctpg-home {
     .hero-controls { grid-template-columns: 1fr; }
-    .hero-controls button { justify-content: flex-start; padding-inline: 12px; }
+    .hero-controls button { flex-direction: row; justify-content: flex-start; gap: 4px; padding-inline: 12px; }
     .hero-controls .hero-pause { justify-self: end; justify-content: center; padding: 0; }
   }
 }
