@@ -182,6 +182,17 @@
 // One step at a time once the script runs.
 .trip-form.is-stepped .trip-step:not(.is-current) { display: none; }
 
+// Until the script is here (3.1.33): the first question and the room for "Step 1 of 4", so the page does not fold up
+// under the visitor's eyes. The button that sends the form stays, so it also works when the script never arrives.
+// Browsers without scripts show every question, as before.
+@media (scripting: enabled) {
+  .trip-form:not(.is-stepped) {
+    .trip-step ~ .trip-step { display: none; }
+    .trip-progress { display: block; }
+    .trip-progress:empty::before { content: "\00a0"; }
+  }
+}
+
 // ── Results ──────────────────────────────────────────────
 .trip-answers {
   display: flex;
