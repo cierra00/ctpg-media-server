@@ -188,7 +188,7 @@
 @media (scripting: enabled) {
   .trip-form:not(.is-stepped) {
     .trip-step ~ .trip-step { display: none; }
-    .trip-progress { display: block; }
+    .trip-progress { display: block !important; } // Bootstrap hides [hidden] with !important
     .trip-progress:empty::before { content: "\00a0"; }
   }
 }
