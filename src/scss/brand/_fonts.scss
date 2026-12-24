@@ -18,6 +18,25 @@
   src: url("#{$ctpg-asset-base}/fonts/playfair-display-normal.woff2") format("woff2");
 }
 
+// What headings are drawn in until Playfair is here (3.1.30): the phone's or computer's own serif, made as wide as
+// Playfair, so a headline keeps its number of lines and the page does not move when the font arrives.
+// Measured on 490 headings of the site: Georgia is 12% wider than Playfair, Android's Noto Serif 10%.
+@font-face {
+  font-family: "Playfair Georgia";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Georgia Bold"), local("Georgia-Bold");
+  size-adjust: 89%;
+}
+
+@font-face {
+  font-family: "Playfair Noto";
+  font-style: normal;
+  font-weight: 700;
+  src: local("Noto Serif Bold"), local("NotoSerif-Bold");
+  size-adjust: 91%;
+}
+
 @font-face {
   font-family: "Montserrat";
   font-style: normal;

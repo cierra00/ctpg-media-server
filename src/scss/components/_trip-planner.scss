@@ -74,7 +74,12 @@
     &[data-count="2"] { grid-template-columns: 1.5fr 1fr 150px; }
   }
 
+  // Fields that need the script stay hidden where there is none. A browser that says it runs scripts shows them
+  // from the start (3.1.30): the box used to grow when the script arrived and pushed the homepage down.
   &:not(.tp-ready) .tp-needs-js { display: none; }
+  @media (scripting: enabled) {
+    &:not(.tp-ready) .tp-needs-js:not([hidden]) { display: block; }
+  }
 
   .tp-field { position: relative; min-width: 0; }
   .tp-field[hidden] { display: none; }
@@ -319,6 +324,7 @@
   .ctpg-home .tp {
     .tp-fields,
     .tp-fields[data-count] { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    &:not(.tp-ready) .tp-field:first-child,
     .tp-field[data-pos="1"],
     .tp-fields[data-count="4"] .tp-field[data-pos="4"] { grid-column: 1 / -1; }
     .tp-go { grid-column: 1 / -1; }
