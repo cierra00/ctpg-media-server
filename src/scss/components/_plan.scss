@@ -377,6 +377,11 @@
   &:focus-visible { outline: var(--ctpg-focus-width) solid var(--ctpg-gold); outline-offset: 2px; }
 }
 
+// "Check prices" and "Have someone book it for you" are two equal choices (release R42; Cierra, Dec 25, 2026: the travel
+// agent is "not the second choice ... just a different choice"): same width, a little space between.
+.trip-table td:has(.trip-table-book ~ .trip-table-book) .trip-table-book { justify-content: center; width: 100%; }
+.trip-table .trip-table-book ~ .trip-table-book { margin-top: 6px; }
+
 // "Hotel the night before" under the departure port (theme 0.13.0, plans/23 section 4P).
 .trip-table .trip-table-hotel { display: inline-block; margin-top: 4px; font-size: 14px; }
 
@@ -409,6 +414,7 @@
 
     br { display: none; }
     .trip-table-book { justify-content: center; min-height: 44px; }
+    .trip-table-book ~ .trip-table-book { margin-top: 0; }
     .trip-table-hotel { margin: 0; padding: 10px 0; }
   }
 }
